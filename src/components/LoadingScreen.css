@@ -1,0 +1,211 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ROOT */
+.loading-root {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  background-color: #0b1c1f;
+  overflow: hidden;
+  font-family: "Arial", sans-serif;
+}
+
+/* LEFT ART */
+.loading-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.loading-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* RIGHT PANEL */
+.loading-panel {
+  position: relative;
+  background-color: #eef6e8;
+  padding: 0 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* TITLE */
+.loading-title {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  color: #ff6a00;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+}
+
+/* LOADING BAR */
+.loading-bar-track {
+  width: 100%;
+  height: 3px;
+  background-color: rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  background-color: #ff6a00;
+}
+
+/* FOOTER */
+.loading-footer {
+  position: absolute;
+  bottom: 24px;
+  right: 40px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: rgba(0, 0, 0, 0.6);
+  max-width: 280px;
+  text-align: right;
+}
+
+/* RESPONSIVE BREAKPOINTS */
+
+/* For tablets (768px and below) */
+@media (max-width: 768px) {
+  .loading-root {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .loading-panel {
+    padding: 0 48px;
+  }
+  
+  .loading-title {
+    font-size: 32px;
+    letter-spacing: 0.24em;
+    margin-bottom: 30px;
+  }
+  
+  .loading-footer {
+    right: 24px;
+    bottom: 20px;
+    max-width: 240px;
+  }
+}
+
+/* For mobile phones (480px and below) */
+@media (max-width: 480px) {
+  .loading-root {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+  
+  .loading-art {
+    height: 40vh;
+  }
+  
+  .loading-panel {
+    padding: 40px 24px;
+    height: 60vh;
+    justify-content: flex-start;
+  }
+  
+  .loading-title {
+    font-size: 24px;
+    letter-spacing: 0.16em;
+    margin-bottom: 30px;
+    margin-top: 20px;
+    text-align: center;
+  }
+  
+  .loading-footer {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin-top: auto;
+    max-width: 100%;
+    text-align: center;
+    font-size: 9px;
+    padding: 0 10px;
+  }
+  
+  .loading-bar-track {
+    margin: 20px 0;
+  }
+}
+
+/* For small mobile phones (360px and below) */
+@media (max-width: 360px) {
+  .loading-title {
+    font-size: 20px;
+    letter-spacing: 0.12em;
+  }
+  
+  .loading-panel {
+    padding: 30px 16px;
+  }
+  
+  .loading-footer {
+    font-size: 8px;
+  }
+}
+
+/* For landscape orientation on mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+  .loading-panel {
+    padding: 20px 48px;
+  }
+  
+  .loading-title {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+  
+  .loading-footer {
+    position: absolute;
+    bottom: 12px;
+    right: 24px;
+    max-width: 220px;
+  }
+}
+
+/* For very large screens (1440px and above) */
+@media (min-width: 1440px) {
+  .loading-title {
+    font-size: 52px;
+  }
+  
+  .loading-footer {
+    font-size: 12px;
+    max-width: 320px;
+  }
+}
+
+/* For ultra-wide screens (2560px and above) */
+@media (min-width: 2560px) {
+  .loading-title {
+    font-size: 64px;
+    margin-bottom: 60px;
+  }
+  
+  .loading-panel {
+    padding: 0 120px;
+  }
+  
+  .loading-footer {
+    font-size: 14px;
+    max-width: 400px;
+    bottom: 40px;
+    right: 60px;
+  }
+  
+  .loading-bar-track {
+    height: 4px;
+  }
+}

@@ -1,0 +1,218 @@
+.games-section {
+  width: 100%;
+  background: 
+    linear-gradient(135deg, #0a0c14 0%, #11141c 50%, #0a0c14 100%),
+    radial-gradient(circle at 30% 50%, rgba(255, 70, 85, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 70% 50%, rgba(0, 150, 255, 0.1) 0%, transparent 50%);
+  position: relative;
+  overflow: hidden;
+}
+
+.games-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+.games-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 120px 80px;
+  position: relative;
+}
+
+/* ESPORTS HEADER STYLING */
+.games-header-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+.games-header-accent-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 70, 85, 0.5), 
+    rgba(0, 150, 255, 0.5), 
+    transparent);
+}
+
+.games-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.games-header-text {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 52px;
+  letter-spacing: 10px;
+  color: #ece8e1;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ece8e1, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+.games-header-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: rgba(236, 232, 225, 0.6);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ESPORTS GRID */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+/* ESPORTS TILE DESIGN */
+.game-tile {
+  height: 180px;
+  position: relative;
+  border-radius: 16px;
+  background: rgba(15, 20, 30, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.game-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(135deg, 
+    rgba(255, 70, 85, 0.3), 
+    rgba(0, 150, 255, 0.3), 
+    transparent 70%);
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.game-tile-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, 
+    rgba(255, 70, 85, 0.2) 0%, 
+    transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.game-tile-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.game-logo {
+  max-width: 140px;
+  max-height: 90px;
+  object-fit: contain;
+  filter: 
+    drop-shadow(0 0 15px rgba(255, 70, 85, 0.4))
+    drop-shadow(0 0 5px rgba(0, 150, 255, 0.4));
+  transition: transform 0.3s ease;
+}
+
+.game-tile-hover-effect {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    #ff4655, 
+    #0096ff);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+/* HOVER EFFECTS */
+.game-tile:hover {
+  transform: translateY(-8px);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    0 0 60px rgba(255, 70, 85, 0.2);
+}
+
+.game-tile:hover::before {
+  opacity: 1;
+}
+
+.game-tile:hover .game-tile-glow {
+  opacity: 1;
+}
+
+.game-tile:hover .game-logo {
+  transform: scale(1.05);
+}
+
+.game-tile:hover .game-tile-hover-effect {
+  transform: scaleX(1);
+}
+
+/* ESPORTS FOOTER */
+.games-footer {
+  text-align: center;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.games-footer-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgba(236, 232, 225, 0.4);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+@media (max-width: 768px) {
+  .games-inner {
+    padding: 80px 24px;
+  }
+  
+  .games-header-text {
+    font-size: 36px;
+    letter-spacing: 6px;
+  }
+  
+  .games-header-wrapper {
+    gap: 16px;
+  }
+  
+  .games-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}

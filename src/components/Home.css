@@ -1,0 +1,647 @@
+/* Home.css - Professional Esports Styling */
+
+/* ========== RESET & BASE STYLES ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #ff4655;
+  --secondary-color: #0096ff;
+  --bg-dark: #0a0c14;
+  --bg-darker: #070a10;
+  --text-primary: #ece8e1;
+  --text-secondary: #b8b8b8;
+  --text-muted: #6f6f6f;
+  --border-light: rgba(255, 255, 255, 0.1);
+  --border-dark: rgba(255, 255, 255, 0.05);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ========== HOME CONTAINER WITH BACKGROUND EFFECTS ========== */
+.home-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: 
+    linear-gradient(135deg, var(--bg-dark) 0%, #0e111a 50%, var(--bg-dark) 100%);
+  overflow-x: hidden;
+}
+
+/* ========== BACKGROUND GLITCH EFFECT ========== */
+.global-bg-glitch {
+  position: fixed;
+  inset: 0;
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.01) 2px,
+      rgba(255, 255, 255, 0.01) 4px
+    ),
+    linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 70, 85, 0.03), 
+      transparent),
+    linear-gradient(180deg, 
+      transparent, 
+      rgba(0, 150, 255, 0.02), 
+      transparent);
+  pointer-events: none;
+  z-index: 0;
+  animation: glitchScan 20s linear infinite;
+  mix-blend-mode: overlay;
+  opacity: 0.3;
+}
+
+@keyframes glitchScan {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100vh); }
+}
+
+/* ========== ANIMATED PARTICLE BACKGROUND ========== */
+.particles-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(255, 70, 85, 0.05) 0%, transparent 1px),
+    radial-gradient(circle at 40% 70%, rgba(0, 150, 255, 0.03) 0%, transparent 1px),
+    radial-gradient(circle at 60% 20%, rgba(255, 255, 255, 0.02) 0%, transparent 1px),
+    radial-gradient(circle at 80% 50%, rgba(255, 70, 85, 0.05) 0%, transparent 1px);
+  background-size: 300px 300px;
+  animation: particlesFloat 60s linear infinite;
+  opacity: 0.5;
+}
+
+.particles-2 {
+  background-size: 200px 200px;
+  animation: particlesFloat 40s linear infinite reverse;
+  opacity: 0.3;
+}
+
+@keyframes particlesFloat {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(300px, 300px); }
+}
+
+/* ========== PAGE TRANSITION OVERLAY ========== */
+.page-transition-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, 
+    transparent 0%,
+    rgba(11, 14, 20, 0.05) 10%,
+    transparent 20%,
+    transparent 80%,
+    rgba(11, 14, 20, 0.05) 90%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+/* ========== PAGE CONTENT - MUST BE ABOVE BACKGROUNDS ========== */
+.page-content {
+  position: relative;
+  z-index: 10;
+}
+
+/* ========== GLOBAL SCROLL PROGRESS ========== */
+.global-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.05);
+  z-index: 1001;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  position: relative;
+  transition: width 0.1s ease;
+}
+
+.scroll-progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.4), 
+    transparent);
+  animation: progressGlow 2s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+@keyframes progressGlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+/* ========== HEADER VISIBILITY ========== */
+.riot-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(11, 14, 20, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* ========== SECTIONS WITH GRADIENT BACKGROUNDS ========== */
+.intro-section {
+  position: relative;
+  margin-top: 80px;
+  z-index: 20;
+}
+
+.about-section {
+  position: relative;
+  padding: 120px 80px;
+  background: linear-gradient(135deg, 
+    rgba(10, 12, 20, 0.9) 0%, 
+    rgba(14, 17, 26, 0.9) 50%, 
+    rgba(10, 12, 20, 0.9) 100%);
+  z-index: 20;
+}
+
+.socials-section {
+  position: relative;
+  padding: 120px 80px;
+  background: linear-gradient(135deg, 
+    rgba(7, 10, 16, 0.9) 0%, 
+    rgba(10, 13, 20, 0.9) 50%, 
+    rgba(7, 10, 16, 0.9) 100%);
+  z-index: 20;
+}
+
+.games-section {
+  position: relative;
+  padding: 120px 80px;
+  background: linear-gradient(135deg, 
+    rgba(10, 12, 20, 0.9) 0%, 
+    rgba(14, 17, 26, 0.9) 50%, 
+    rgba(10, 12, 20, 0.9) 100%);
+  z-index: 20;
+}
+
+.videos-section {
+  position: relative;
+  padding: 120px 80px;
+  background: linear-gradient(135deg, 
+    rgba(7, 10, 16, 0.9) 0%, 
+    rgba(10, 13, 20, 0.9) 50%, 
+    rgba(7, 10, 16, 0.9) 100%);
+  z-index: 20;
+}
+
+/* ========== SECTION BORDERS ========== */
+.section-border {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.1), 
+    transparent);
+  z-index: 21;
+}
+
+.section-border.top {
+  top: 0;
+}
+
+.section-border.bottom {
+  bottom: 0;
+}
+
+/* ========== QUICK NAVIGATION ========== */
+.quick-nav {
+  position: fixed;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 999;
+  padding: 20px 0;
+}
+
+.quick-nav-indicator {
+  position: absolute;
+  left: -30px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.quick-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  opacity: 0.4;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.quick-nav-item:hover {
+  opacity: 1;
+}
+
+.quick-nav-dot {
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.quick-nav-dot::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 70, 85, 0.3);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.quick-nav-item:hover .quick-nav-dot {
+  background: var(--primary-color);
+  transform: scale(1.2);
+}
+
+.quick-nav-item:hover .quick-nav-dot::before {
+  opacity: 1;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.5); opacity: 0.6; }
+}
+
+.quick-nav-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+}
+
+.quick-nav-item:hover .quick-nav-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ========== BACK TO TOP BUTTON ========== */
+.back-to-top {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: rgba(255, 70, 85, 0.1);
+  border-color: rgba(255, 70, 85, 0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(255, 70, 85, 0.2);
+}
+
+.back-to-top-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.back-to-top .arrow {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.6);
+  transition: all 0.3s ease;
+}
+
+.back-to-top .text {
+  font-family: 'Inter', sans-serif;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+}
+
+.back-to-top:hover .arrow {
+  color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.back-to-top:hover .text {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ========== ESPORTS BADGE ========== */
+.esports-global-badge {
+  position: fixed;
+  bottom: 40px;
+  left: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(255, 70, 85, 0.1);
+  border: 1px solid rgba(255, 70, 85, 0.2);
+  border-radius: 4px;
+  z-index: 999;
+  backdrop-filter: blur(10px);
+}
+
+.badge-glow {
+  position: absolute;
+  inset: -2px;
+  background: radial-gradient(circle, rgba(255, 70, 85, 0.2) 0%, transparent 70%);
+  filter: blur(8px);
+  z-index: -1;
+  opacity: 0.5;
+}
+
+.badge-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* ========== CUSTOM CURSOR ========== */
+.custom-cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(255, 70, 85, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: 
+    opacity 0.3s ease,
+    transform 0.1s ease,
+    width 0.3s ease,
+    height 0.3s ease;
+}
+
+.custom-cursor.hover {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 70, 85, 0.1);
+  border-color: rgba(255, 70, 85, 0.8);
+}
+
+/* ========== TYPOGRAPHY ========== */
+h1, h2, h3, h4 {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 2px;
+  font-weight: normal;
+  color: var(--text-primary);
+}
+
+h1 {
+  font-size: 72px;
+  letter-spacing: 12px;
+}
+
+h2 {
+  font-size: 56px;
+  letter-spacing: 10px;
+}
+
+h3 {
+  font-size: 42px;
+  letter-spacing: 8px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--secondary-color);
+}
+
+button {
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ========== GRADIENTS & EFFECTS ========== */
+.gradient-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-effect {
+  box-shadow: 0 0 20px rgba(255, 70, 85, 0.3);
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 1200px) {
+  .about-section,
+  .socials-section,
+  .games-section,
+  .videos-section {
+    padding: 100px 60px;
+  }
+  
+  h1 {
+    font-size: 60px;
+    letter-spacing: 10px;
+  }
+  
+  h2 {
+    font-size: 48px;
+    letter-spacing: 8px;
+  }
+  
+  .quick-nav {
+    right: 20px;
+  }
+  
+  .esports-global-badge {
+    left: 20px;
+    bottom: 20px;
+  }
+  
+  .back-to-top {
+    right: 20px;
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-section,
+  .socials-section,
+  .games-section,
+  .videos-section {
+    padding: 80px 24px;
+  }
+  
+  .intro-section {
+    margin-top: 64px;
+  }
+  
+  h1 {
+    font-size: 48px;
+    letter-spacing: 8px;
+  }
+  
+  h2 {
+    font-size: 36px;
+    letter-spacing: 6px;
+  }
+  
+  h3 {
+    font-size: 28px;
+    letter-spacing: 4px;
+  }
+  
+  .quick-nav {
+    display: none;
+  }
+  
+  .esports-global-badge {
+    display: none;
+  }
+  
+  .back-to-top {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .back-to-top .text {
+    display: none;
+  }
+  
+  .back-to-top .arrow {
+    font-size: 18px;
+  }
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+/* ========== PERFORMANCE OPTIMIZATIONS ========== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .particles-container,
+  .global-bg-glitch {
+    display: none;
+  }
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary-color);
+}
